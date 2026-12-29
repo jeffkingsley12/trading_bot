@@ -1,3 +1,4 @@
+import os
 # Database setup
 import logs
 import sqlalchemy
@@ -31,6 +32,6 @@ class Position(Base):
     pnl = sqlalchemy.Column(sqlalchemy.Float)
     timestamp = sqlalchemy.Column(sqlalchemy.DateTime)
 
-engine = sqlalchemy.create_engine('postgresql://user:password@host:port/database')
+engine = sqlalchemy.create_engine(os.getenv("DATABASE_URL", "sqlite:///trading_bot.db"))
 Base.metadata.create_all(engine)
 Session = sessionmaker(bind=engine)
